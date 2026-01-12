@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
+import 'tetris_page.dart';
 
 void main() {
   runApp(TodoApp());
@@ -76,7 +77,21 @@ class _TodoPageState extends State<TodoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("ToDoアプリ")),
+      appBar: AppBar(
+        title: Text("ToDoアプリ"),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.games),
+            tooltip: 'テトリスゲーム',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => TetrisPage()),
+              );
+            },
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
